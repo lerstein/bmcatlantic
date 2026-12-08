@@ -1,0 +1,8 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+# The portal and mail live in public_html/portal and public_html/mail (subdomains) – not reachable as bmcatlantic.eu/portal or /mail.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?bmcatlantic\.eu$ [NC]
+  RewriteRule ^(portal|mail)(/|$) - [R=404,L]
+</IfModule>
